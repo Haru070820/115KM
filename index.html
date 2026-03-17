@@ -7,8 +7,10 @@
     <meta name="description" content="오랫동안 기억하고 싶은 날의 한 장면을 필름으로 기록해보세요.">
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.530/neodgm/style.css">
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/variables.css">
@@ -189,18 +191,16 @@
             </div>
         </div>
 
-        <!-- Slideshow Overlay -->
-        <div class="slideshow-overlay" id="slideshow">
-            <button class="slideshow__close" id="btn-close-slideshow">
+        <!-- Continuous Film Scroll Overlay -->
+        <div class="film-scroll-overlay" id="film-scroll-overlay">
+            <button class="film-scroll__close" id="btn-close-scroll">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
-            <img class="slideshow__image" id="slideshow-image" src="" alt="">
-            <div class="slideshow__info">
-                <div class="slideshow__date" id="slideshow-date"></div>
-                <div class="slideshow__title" id="slideshow-title"></div>
-                <div class="slideshow__desc" id="slideshow-desc"></div>
+            <div class="film-scroll__track-wrapper">
+                <div class="film-scroll__track" id="film-scroll-track">
+                    <!-- Film frames will be injected here -->
+                </div>
             </div>
-            <div class="slideshow__counter" id="slideshow-counter"></div>
         </div>
 
         <!-- Toast -->

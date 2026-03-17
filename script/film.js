@@ -11,19 +11,12 @@ const Film = (() => {
     const btnPlayReview = document.getElementById('btn-play-review');
     const filterBtns = document.querySelectorAll('.film-page__filter-btn');
 
-    // Slideshow elements
-    const slideshowOverlay = document.getElementById('slideshow');
-    const slideshowImage = document.getElementById('slideshow-image');
-    const slideshowDate = document.getElementById('slideshow-date');
-    const slideshowTitle = document.getElementById('slideshow-title');
-    const slideshowDesc = document.getElementById('slideshow-desc');
-    const slideshowCounter = document.getElementById('slideshow-counter');
-    const btnCloseSlideshow = document.getElementById('btn-close-slideshow');
+    // Film scroll elements
+    const filmScrollOverlay = document.getElementById('film-scroll-overlay');
+    const filmScrollTrack = document.getElementById('film-scroll-track');
+    const btnCloseScroll = document.getElementById('btn-close-scroll');
 
     let currentFilter = 'all';
-    let slideshowEntries = [];
-    let slideshowIndex = 0;
-    let slideshowTimer = null;
 
     /** Create sprocket holes HTML */
     function _sprockets(count = 8) {
@@ -134,7 +127,7 @@ const Film = (() => {
                 const action = btn.dataset.action;
 
                 if (action === 'view') {
-                    _startSlideshow([Storage.getEntry(id)], 0);
+                    _startFilmScroll([Storage.getEntry(id)]);
                 } else if (action === 'share') {
                     Share.shareEntry(id);
                 }
@@ -171,49 +164,64 @@ const Film = (() => {
             : `${totalMeters}m`;
     }
 
-    /** Start slideshow */
-    function _startSlideshow(entries, startIndex = 0) {
-        slideshowEntries = entries.filter(e => e && e.mediaData);
+    /** Start film scroll (Year Review or Single View) */
+    function _startFilmScroll(entries) {
+        const scrollEntries = entries.filter(e => e && e.mediaData);
 
-        if (slideshowEntries.length === 0) {
+        if (scrollEntries.length === 0) {
             App.showToast('표시할 이미지가 없습니다.');
             return;
         }
 
-        slideshowIndex = startIndex;
-        _showSlideshowSlide();
-        slideshowOverlay.classList.add('active');
+        let trackHtml = '<div class="film-scroll__strip">';
+
+        scrollEntries.forEach(entry => {
+            const dateObj = new Date(entry.id);
+            // Vintage digital date stamp format: 'YY MM DD
+            const stampDate = `'${String(dateObj.getFullYear()).slice(2)} ${String(dateObj.getMonth() + 1).padStart(2,'0')} ${String(dateObj.getDate()).padStart(2,'0')}`;
+            
+            trackHtml += `
+                <div class="film-roll-frame">
+                    <div class="film-roll-frame__image-wrap">
+                        <div class="film-roll-noise"></div>
+                        <img class="film-roll-frame__image" src="${entry.mediaData}" alt="${entry.title || ''}">
+                        <div class="film-roll-frame__date-stamp">${stampDate}</div>
+                    </div>
+                    <div class="film-roll-frame__info">
+                        ${entry.title ? `<div class="film-roll-frame__title">${_escapeHtml(entry.title)}</div>` : ''}
+                        ${entry.description ? `<div class="film-roll-frame__desc">${_escapeHtml(entry.description)}</div>` : ''}
+                    </div>
+                </div>
+            `;
+        });
+
+        trackHtml += '</div>';
+        filmScrollTrack.innerHTML = trackHtml;
+
+        filmScrollOverlay.classList.add('active');
         document.body.style.overflow = 'hidden';
 
-        // Auto-advance every 3 seconds if multiple slides
-        if (slideshowEntries.length > 1) {
-            slideshowTimer = setInterval(() => {
-                slideshowIndex = (slideshowIndex + 1) % slideshowEntries.length;
-                _showSlideshowSlide();
-            }, 3000);
+        // Auto-scroll to center if single image
+        if (scrollEntries.length === 1) {
+            setTimeout(() => {
+                const wrapper = document.querySelector('.film-scroll__track-wrapper');
+                wrapper.scrollLeft = (wrapper.scrollWidth - wrapper.clientWidth) / 2;
+            }, 50);
+        } else {
+             setTimeout(() => {
+                const wrapper = document.querySelector('.film-scroll__track-wrapper');
+                wrapper.scrollLeft = 0; // Start at beginning
+            }, 50);
         }
     }
 
-    /** Show current slideshow slide */
-    function _showSlideshowSlide() {
-        const entry = slideshowEntries[slideshowIndex];
-        if (!entry) return;
-
-        slideshowImage.src = entry.mediaData;
-        slideshowDate.textContent = entry.id;
-        slideshowTitle.textContent = entry.title || '';
-        slideshowDesc.textContent = entry.description || '';
-        slideshowCounter.textContent = `${slideshowIndex + 1} / ${slideshowEntries.length}`;
-    }
-
-    /** Stop slideshow */
-    function _stopSlideshow() {
-        slideshowOverlay.classList.remove('active');
+    /** Stop film scroll */
+    function _stopFilmScroll() {
+        filmScrollOverlay.classList.remove('active');
         document.body.style.overflow = '';
-        if (slideshowTimer) {
-            clearInterval(slideshowTimer);
-            slideshowTimer = null;
-        }
+        setTimeout(() => {
+            filmScrollTrack.innerHTML = '';
+        }, 300); // clear after animation
     }
 
     /** Initialize */
@@ -228,18 +236,12 @@ const Film = (() => {
             });
         });
 
-        // Slideshow controls
-        btnCloseSlideshow.addEventListener('click', _stopSlideshow);
+        // Scroll controls
+        btnCloseScroll.addEventListener('click', _stopFilmScroll);
 
-        slideshowOverlay.addEventListener('click', (e) => {
-            if (e.target === slideshowOverlay) _stopSlideshow();
-        });
-
-        // Click slideshow to advance
-        slideshowImage.addEventListener('click', () => {
-            if (slideshowEntries.length > 1) {
-                slideshowIndex = (slideshowIndex + 1) % slideshowEntries.length;
-                _showSlideshowSlide();
+        filmScrollOverlay.addEventListener('click', (e) => {
+            if (e.target === filmScrollOverlay || e.target.classList.contains('film-scroll__track-wrapper') || e.target.classList.contains('film-scroll__track')) {
+                 _stopFilmScroll();
             }
         });
 
@@ -247,24 +249,15 @@ const Film = (() => {
         btnPlayReview.addEventListener('click', () => {
             const now = new Date();
             const yearEntries = Storage.getEntriesByYear(now.getFullYear());
-            // Sort ascending for slideshow
+            // Sort ascending for chronological review
             yearEntries.sort((a, b) => a.id.localeCompare(b.id));
-            _startSlideshow(yearEntries);
+            _startFilmScroll(yearEntries);
         });
 
         // Keyboard navigation
         document.addEventListener('keydown', (e) => {
-            if (!slideshowOverlay.classList.contains('active')) return;
-
-            if (e.key === 'Escape') _stopSlideshow();
-            if (e.key === 'ArrowRight' || e.key === ' ') {
-                slideshowIndex = (slideshowIndex + 1) % slideshowEntries.length;
-                _showSlideshowSlide();
-            }
-            if (e.key === 'ArrowLeft') {
-                slideshowIndex = (slideshowIndex - 1 + slideshowEntries.length) % slideshowEntries.length;
-                _showSlideshowSlide();
-            }
+            if (!filmScrollOverlay.classList.contains('active')) return;
+            if (e.key === 'Escape') _stopFilmScroll();
         });
     }
 

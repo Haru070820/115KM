@@ -108,19 +108,22 @@
 
 /* Submit Button */
 .entry-form__submit {
+    display: block;
     width: 100%;
     padding: var(--space-16);
-    margin-top: var(--space-24);
-    background-color: var(--color-accent);
+    background-color: var(--color-text);
     color: var(--color-surface);
     font-size: var(--text-base);
+    font-family: var(--font-primary);
     font-weight: var(--weight-semibold);
-    border-radius: var(--radius-md);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
     transition: background-color var(--duration-fast);
 }
 
 .entry-form__submit:hover {
-    background-color: var(--color-accent-hover);
+    background-color: #312921;
 }
 
 .entry-form__submit:active {
@@ -134,14 +137,19 @@
 
 /* Delete Button */
 .entry-form__delete {
+    display: block;
     width: 100%;
-    padding: var(--space-12);
-    margin-top: var(--space-12);
-    color: var(--color-text-tertiary);
+    padding: var(--space-16);
+    background-color: transparent;
+    color: #D96868;
     font-size: var(--text-sm);
+    font-family: var(--font-primary);
     font-weight: var(--weight-medium);
-    border-radius: var(--radius-md);
-    transition: color var(--duration-fast);
+    border: 1px solid rgba(217, 104, 104, 0.3);
+    border-radius: var(--radius-full);
+    margin-top: var(--space-12);
+    cursor: pointer;
+    transition: all var(--duration-fast);
 }
 
 .entry-form__delete:hover {
