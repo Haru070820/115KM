@@ -13,11 +13,12 @@
     height: var(--header-height);
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     padding: 0 var(--space-20);
     position: sticky;
     top: 0;
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border-light);
     z-index: 100;
 }
 
@@ -210,3 +211,83 @@
 .mt-32 { margin-top: var(--space-32); }
 .mb-8 { margin-bottom: var(--space-8); }
 .mb-16 { margin-bottom: var(--space-16); }
+
+/* ══════════════════════════════════════
+   PC Responsive Layout (≥ 768px)
+   ══════════════════════════════════════ */
+@media (min-width: 768px) {
+    .app {
+        max-width: var(--max-width-pc);
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .header {
+        width: 100%;
+        max-width: none;
+        justify-content: center;
+    }
+
+    .main {
+        flex: 1;
+        padding: var(--space-24) var(--space-32);
+        padding-bottom: var(--space-32);
+        max-width: none;
+        min-height: calc(100vh - var(--header-height));
+    }
+
+    .nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: var(--max-width-pc);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Multi-column film grid on PC */
+    .film-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-24);
+    }
+
+    .film-strip__month {
+        grid-column: 1 / -1;
+    }
+
+    /* Share list grid */
+    .share-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-12);
+    }
+
+    /* Modal centered on PC */
+    .modal-overlay {
+        align-items: center;
+    }
+
+    .modal {
+        max-width: 520px;
+        border-radius: var(--radius-xl);
+        max-height: 85vh;
+    }
+
+    /* Slideshow bigger on PC */
+    .slideshow__image {
+        max-width: 70%;
+        max-height: 70vh;
+    }
+}
+
+@media (min-width: 1024px) {
+    .film-strip {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .share-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

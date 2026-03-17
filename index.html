@@ -41,13 +41,13 @@
                         </button>
                     </div>
                     <div class="calendar__weekdays">
-                        <div class="calendar__weekday">일</div>
+                        <div class="calendar__weekday calendar__weekday--sun">일</div>
                         <div class="calendar__weekday">월</div>
                         <div class="calendar__weekday">화</div>
                         <div class="calendar__weekday">수</div>
                         <div class="calendar__weekday">목</div>
                         <div class="calendar__weekday">금</div>
-                        <div class="calendar__weekday">토</div>
+                        <div class="calendar__weekday calendar__weekday--sat">토</div>
                     </div>
                     <div class="calendar__grid" id="calendar-grid"></div>
                 </div>
@@ -74,9 +74,8 @@
                             <button class="film-page__filter-btn" data-filter="year">올해</button>
                         </div>
                     </div>
-                    <div class="film-strip" id="film-strip"></div>
 
-                    <!-- Year Review -->
+                    <!-- Year Review (moved to top) -->
                     <div class="year-review" id="year-review" style="display: none;">
                         <h3 class="year-review__title" id="year-review-title"></h3>
                         <div class="year-review__stats">
@@ -94,6 +93,20 @@
                             올해 돌아보기
                         </button>
                     </div>
+
+                    <!-- Film Roll Management -->
+                    <div class="film-roll-controls" id="film-roll-controls" style="display: none;">
+                        <div class="film-roll-controls__header">
+                            <span class="film-roll-controls__label">필름 롤</span>
+                            <button class="film-roll-controls__pdf-btn" id="btn-export-pdf">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                PDF 저장
+                            </button>
+                        </div>
+                        <div class="film-roll-controls__info" id="film-roll-info"></div>
+                    </div>
+
+                    <div class="film-strip" id="film-strip"></div>
                 </div>
             </section>
 
@@ -195,12 +208,14 @@
     </div>
 
     <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
     <script src="script/storage.js"></script>
     <script src="script/app.js"></script>
     <script src="script/calendar.js"></script>
     <script src="script/entry.js"></script>
     <script src="script/progress.js"></script>
     <script src="script/film.js"></script>
+    <script src="script/filmroll.js"></script>
     <script src="script/share.js"></script>
 </body>
 </html>

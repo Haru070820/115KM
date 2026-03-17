@@ -143,6 +143,11 @@ const Film = (() => {
 
         // Year review
         _renderYearReview();
+
+        // Film roll info
+        if (typeof FilmRoll !== 'undefined') {
+            FilmRoll.updateInfo();
+        }
     }
 
     /** Render year-in-review section */

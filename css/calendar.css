@@ -49,6 +49,14 @@
     padding: var(--space-8) 0;
 }
 
+.calendar__weekday--sun {
+    color: var(--color-sunday);
+}
+
+.calendar__weekday--sat {
+    color: var(--color-saturday);
+}
+
 .calendar__grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -88,14 +96,28 @@
 }
 
 .calendar__day--today .calendar__day-number {
-    background-color: var(--color-accent);
-    color: var(--color-surface);
+    background-color: var(--color-accent-translucent);
+    color: var(--color-text);
     width: 28px;
     height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-full);
+}
+
+/* Weekend day number colors */
+.calendar__day--sun .calendar__day-number {
+    color: var(--color-sunday);
+}
+
+.calendar__day--sat .calendar__day-number {
+    color: var(--color-saturday);
+}
+
+.calendar__day--today.calendar__day--sun .calendar__day-number,
+.calendar__day--today.calendar__day--sat .calendar__day-number {
+    color: var(--color-text);
 }
 
 .calendar__day--has-entry {
@@ -165,4 +187,17 @@
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
     line-height: 1.5;
+}
+
+/* PC Calendar */
+@media (min-width: 768px) {
+    .calendar {
+        max-width: 560px;
+        margin: var(--space-24) auto 0;
+    }
+
+    .progress-section {
+        max-width: 560px;
+        margin: var(--space-24) auto 0;
+    }
 }

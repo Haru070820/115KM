@@ -53,10 +53,13 @@ const Calendar = (() => {
             const dateKey = toDateKey(currentYear, currentMonth, day);
             const hasEntry = Storage.hasEntry(dateKey);
             const today = isToday(currentYear, currentMonth, day);
+            const dayOfWeek = new Date(currentYear, currentMonth, day).getDay();
 
             let classes = 'calendar__day';
             if (today) classes += ' calendar__day--today';
             if (hasEntry) classes += ' calendar__day--has-entry';
+            if (dayOfWeek === 0) classes += ' calendar__day--sun';
+            if (dayOfWeek === 6) classes += ' calendar__day--sat';
 
             html += `<div class="${classes}" data-date="${dateKey}">`;
             html += `<div class="calendar__day-number">${day}</div>`;

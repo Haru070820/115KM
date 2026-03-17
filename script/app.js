@@ -86,5 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
     Entry.init();
     Progress.update();
     Film.init();
+    FilmRoll.init();
     Share.init();
 });
