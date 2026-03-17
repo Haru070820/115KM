@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>115KM — 필름으로 기록하는 하루</title>
+    <meta name="description" content="오랫동안 기억하고 싶은 날의 한 장면을 필름으로 기록해보세요.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/entry.css">
+    <link rel="stylesheet" href="css/film.css">
+    <link rel="stylesheet" href="css/share.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header__logo">115<span>KM</span></h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Calendar Page -->
+            <section id="page-calendar" class="page active">
+                <div class="calendar">
+                    <div class="calendar__nav">
+                        <button class="calendar__arrow" id="btn-prev-month" aria-label="이전 달">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <h2 class="calendar__month-year" id="calendar-title"></h2>
+                        <button class="calendar__arrow" id="btn-next-month" aria-label="다음 달">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                    <div class="calendar__weekdays">
+                        <div class="calendar__weekday">일</div>
+                        <div class="calendar__weekday">월</div>
+                        <div class="calendar__weekday">화</div>
+                        <div class="calendar__weekday">수</div>
+                        <div class="calendar__weekday">목</div>
+                        <div class="calendar__weekday">금</div>
+                        <div class="calendar__weekday">토</div>
+                    </div>
+                    <div class="calendar__grid" id="calendar-grid"></div>
+                </div>
+
+                <!-- Progress -->
+                <div class="progress-section" id="progress-section">
+                    <div class="progress__title">나의 기록 거리</div>
+                    <div class="progress__bar-wrap">
+                        <div class="progress__bar-fill" id="progress-bar"></div>
+                    </div>
+                    <div class="progress__distance" id="progress-distance"></div>
+                    <div class="progress__message" id="progress-message"></div>
+                </div>
+            </section>
+
+            <!-- Film Page -->
+            <section id="page-film" class="page">
+                <div class="film-page">
+                    <div class="film-page__header">
+                        <h2 class="film-page__title">내 필름</h2>
+                        <div class="film-page__filter">
+                            <button class="film-page__filter-btn active" data-filter="all">전체</button>
+                            <button class="film-page__filter-btn" data-filter="month">이번 달</button>
+                            <button class="film-page__filter-btn" data-filter="year">올해</button>
+                        </div>
+                    </div>
+                    <div class="film-strip" id="film-strip"></div>
+
+                    <!-- Year Review -->
+                    <div class="year-review" id="year-review" style="display: none;">
+                        <h3 class="year-review__title" id="year-review-title"></h3>
+                        <div class="year-review__stats">
+                            <div>
+                                <div class="year-review__stat-value" id="review-count">0</div>
+                                <div class="year-review__stat-label">기록한 날</div>
+                            </div>
+                            <div>
+                                <div class="year-review__stat-value" id="review-distance">0m</div>
+                                <div class="year-review__stat-label">쌓인 거리</div>
+                            </div>
+                        </div>
+                        <button class="year-review__play-btn" id="btn-play-review">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            올해 돌아보기
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Share Page -->
+            <section id="page-share" class="page">
+                <div class="share-page">
+                    <h2 class="share-page__title">공유하기</h2>
+                    <p class="share-page__desc">나만의 필름을 친구들에게 공유해보세요.</p>
+                    <div class="share-list" id="share-list"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="nav">
+            <button class="nav__item active" data-page="calendar" id="nav-calendar">
+                <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span class="nav__label">캘린더</span>
+            </button>
+            <button class="nav__item" data-page="film" id="nav-film">
+                <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="2" y1="7" x2="7" y2="7"></line>
+                    <line x1="2" y1="17" x2="7" y2="17"></line>
+                    <line x1="17" y1="7" x2="22" y2="7"></line>
+                    <line x1="17" y1="17" x2="22" y2="17"></line>
+                </svg>
+                <span class="nav__label">필름</span>
+            </button>
+            <button class="nav__item" data-page="share" id="nav-share">
+                <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span class="nav__label">공유</span>
+            </button>
+        </nav>
+
+        <!-- Entry Modal -->
+        <div class="modal-overlay" id="entry-modal">
+            <div class="modal">
+                <div class="modal__header">
+                    <h3 class="modal__title" id="entry-modal-title">기록하기</h3>
+                    <button class="modal__close" id="btn-close-entry">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+                <div class="modal__body">
+                    <form class="entry-form" id="entry-form">
+                        <div class="entry-form__date" id="entry-date-display"></div>
+
+                        <div class="entry-form__upload" id="upload-area">
+                            <svg class="entry-form__upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            <span class="entry-form__upload-text">사진 또는 동영상 추가</span>
+                            <input type="file" id="file-input" accept="image/*,video/*">
+                        </div>
+
+                        <input type="text" class="entry-form__title-input" id="entry-title" placeholder="제목을 입력하세요" maxlength="50">
+                        <textarea class="entry-form__desc-input" id="entry-desc" placeholder="오늘의 한 줄을 남겨보세요..." maxlength="200"></textarea>
+
+                        <button type="submit" class="entry-form__submit" id="btn-save-entry">기록 저장</button>
+                        <button type="button" class="entry-form__delete" id="btn-delete-entry" style="display: none;">기록 삭제</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slideshow Overlay -->
+        <div class="slideshow-overlay" id="slideshow">
+            <button class="slideshow__close" id="btn-close-slideshow">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <img class="slideshow__image" id="slideshow-image" src="" alt="">
+            <div class="slideshow__info">
+                <div class="slideshow__date" id="slideshow-date"></div>
+                <div class="slideshow__title" id="slideshow-title"></div>
+                <div class="slideshow__desc" id="slideshow-desc"></div>
+            </div>
+            <div class="slideshow__counter" id="slideshow-counter"></div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script/storage.js"></script>
+    <script src="script/app.js"></script>
+    <script src="script/calendar.js"></script>
+    <script src="script/entry.js"></script>
+    <script src="script/progress.js"></script>
+    <script src="script/film.js"></script>
+    <script src="script/share.js"></script>
+</body>
+</html>
