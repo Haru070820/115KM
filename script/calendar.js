@@ -55,9 +55,16 @@ const Calendar = (() => {
             const today = isToday(currentYear, currentMonth, day);
             const dayOfWeek = new Date(currentYear, currentMonth, day).getDay();
 
+            // KST Timezone safe future check
+            const cellDate = new Date(currentYear, currentMonth, day);
+            const now = new Date();
+            now.setHours(0, 0, 0, 0);
+            const isFuture = cellDate > now;
+
             let classes = 'calendar__day';
             if (today) classes += ' calendar__day--today';
             if (hasEntry) classes += ' calendar__day--has-entry';
+            if (isFuture) classes += ' calendar__day--future';
             if (dayOfWeek === 0) classes += ' calendar__day--sun';
             if (dayOfWeek === 6) classes += ' calendar__day--sat';
 
@@ -74,6 +81,11 @@ const Calendar = (() => {
         // Click handlers for day cells
         grid.querySelectorAll('.calendar__day:not(.calendar__day--empty)').forEach(cell => {
             cell.addEventListener('click', () => {
+                if (cell.classList.contains('calendar__day--future')) {
+                    App.showToast('미래의 날짜에는 기록할 수 없습니다.');
+                    return;
+                }
+
                 Entry.open(cell.dataset.date);
             });
         });

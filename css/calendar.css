@@ -91,6 +91,15 @@
     pointer-events: none;
 }
 
+.calendar__day--future {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.calendar__day--future:active {
+    transform: none;
+}
+
 .calendar__day--today {
     font-weight: var(--weight-bold);
 }

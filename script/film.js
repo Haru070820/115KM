@@ -239,7 +239,43 @@ const Film = (() => {
         // Scroll controls
         btnCloseScroll.addEventListener('click', _stopFilmScroll);
 
+        const scrollWrapper = document.querySelector('.film-scroll__track-wrapper');
+        let isDown = false;
+        let isDragging = false;
+        let startX;
+        let scrollLeft;
+
+        scrollWrapper.addEventListener('mousedown', (e) => {
+            isDown = true;
+            isDragging = false;
+            startX = e.pageX - scrollWrapper.offsetLeft;
+            scrollLeft = scrollWrapper.scrollLeft;
+        });
+
+        scrollWrapper.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+
+        scrollWrapper.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+
+        scrollWrapper.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - scrollWrapper.offsetLeft;
+            const walk = (x - startX) * 2; // scroll speed multiplier
+            if (Math.abs(walk) > 5) {
+                isDragging = true;
+            }
+            scrollWrapper.scrollLeft = scrollLeft - walk;
+        });
+
         filmScrollOverlay.addEventListener('click', (e) => {
+            if (isDragging) {
+                isDragging = false;
+                return;
+            }
             if (e.target === filmScrollOverlay || e.target.classList.contains('film-scroll__track-wrapper') || e.target.classList.contains('film-scroll__track')) {
                  _stopFilmScroll();
             }
